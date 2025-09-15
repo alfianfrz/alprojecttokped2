@@ -43,9 +43,10 @@ class RouterAPI:
 class ADBDeviceManager:
     def __init__(self, root):
         self.root = root
-        self.root.title("BOT TOKPED ™ALPROJECT™")
-        self.root.geometry("950x600")  # Reduced size
-        self.root.minsize(800, 550)    # Reduced minimum size
+        self.root.title("🤖 BOT TOKPED ™ALPROJECT™")
+        self.root.geometry("1200x700")  # Increased size for better layout
+        self.root.minsize(1000, 650)    # Increased minimum size
+        self.root.configure(bg='#f0f0f0')  # Light background
         
         # Device data storage
         self.devices_data = []
@@ -85,9 +86,9 @@ class ADBDeviceManager:
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(0, weight=1)
         
-        # Main container with reduced padding
-        main_container = ttk_bs.Frame(self.root)
-        main_container.grid(row=0, column=0, sticky="nsew", padx=5, pady=5)  # Reduced padding
+        # Main container with better padding and styling
+        main_container = ttk_bs.Frame(self.root, style='Card.TFrame')
+        main_container.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         main_container.columnconfigure(0, weight=1)
         main_container.rowconfigure(2, weight=1)  # Content frame gets weight
         
@@ -98,18 +99,18 @@ class ADBDeviceManager:
         self.setup_proxy_section(main_container)
         
         # Create two-column layout for device table and bot section
-        content_frame = ttk_bs.Frame(main_container)
-        content_frame.grid(row=2, column=0, sticky="nsew", pady=(5, 0))  # Reduced padding
-        content_frame.columnconfigure(0, weight=0, minsize=400)  # Device table - smaller
-        content_frame.columnconfigure(1, weight=1, minsize=300)  # Right side - flexible
+        content_frame = ttk_bs.Frame(main_container, style='Card.TFrame')
+        content_frame.grid(row=2, column=0, sticky="nsew", pady=(10, 0))
+        content_frame.columnconfigure(0, weight=0, minsize=450)  # Device table - slightly larger
+        content_frame.columnconfigure(1, weight=1, minsize=350)  # Right side - flexible
         content_frame.rowconfigure(0, weight=1)
         
         # Device table section (left side)
         self.setup_table_section(content_frame)
         
         # Create right column frame for OTG and BOT sections
-        right_column_frame = ttk_bs.Frame(content_frame)
-        right_column_frame.grid(row=0, column=1, sticky="nsew", padx=(5, 0))  # Reduced padding
+        right_column_frame = ttk_bs.Frame(content_frame, style='Card.TFrame')
+        right_column_frame.grid(row=0, column=1, sticky="nsew", padx=(10, 0))
         right_column_frame.columnconfigure(0, weight=1)
         right_column_frame.rowconfigure(0, weight=0)  # OTG section - fixed height
         right_column_frame.rowconfigure(1, weight=1)  # BOT section gets more space

@@ -43,9 +43,9 @@ class RouterAPI:
 class ADBDeviceManager:
     def __init__(self, root):
         self.root = root
-        self.root.title("BOT TOKPED ™ALPROJECT™")
-        self.root.geometry("950x600")  # Reduced size
-        self.root.minsize(800, 550)    # Reduced minimum size
+        # Window configuration is handled by ttkbootstrap.Window in main()
+        # Just set the title here
+        self.root.title("🤖 BOT TOKPED ™ALPROJECT™")
         
         # Device data storage
         self.devices_data = []
@@ -85,9 +85,9 @@ class ADBDeviceManager:
         self.root.columnconfigure(0, weight=1)
         self.root.rowconfigure(0, weight=1)
         
-        # Main container with reduced padding
-        main_container = ttk_bs.Frame(self.root)
-        main_container.grid(row=0, column=0, sticky="nsew", padx=5, pady=5)  # Reduced padding
+        # Main container with better padding and styling
+        main_container = ttk_bs.Frame(self.root, style='Card.TFrame')
+        main_container.grid(row=0, column=0, sticky="nsew", padx=10, pady=10)
         main_container.columnconfigure(0, weight=1)
         main_container.rowconfigure(2, weight=1)  # Content frame gets weight
         
@@ -98,18 +98,18 @@ class ADBDeviceManager:
         self.setup_proxy_section(main_container)
         
         # Create two-column layout for device table and bot section
-        content_frame = ttk_bs.Frame(main_container)
-        content_frame.grid(row=2, column=0, sticky="nsew", pady=(5, 0))  # Reduced padding
-        content_frame.columnconfigure(0, weight=0, minsize=400)  # Device table - smaller
-        content_frame.columnconfigure(1, weight=1, minsize=300)  # Right side - flexible
+        content_frame = ttk_bs.Frame(main_container, style='Card.TFrame')
+        content_frame.grid(row=2, column=0, sticky="nsew", pady=(10, 0))
+        content_frame.columnconfigure(0, weight=0, minsize=450)  # Device table - slightly larger
+        content_frame.columnconfigure(1, weight=1, minsize=350)  # Right side - flexible
         content_frame.rowconfigure(0, weight=1)
         
         # Device table section (left side)
         self.setup_table_section(content_frame)
         
         # Create right column frame for OTG and BOT sections
-        right_column_frame = ttk_bs.Frame(content_frame)
-        right_column_frame.grid(row=0, column=1, sticky="nsew", padx=(5, 0))  # Reduced padding
+        right_column_frame = ttk_bs.Frame(content_frame, style='Card.TFrame')
+        right_column_frame.grid(row=0, column=1, sticky="nsew", padx=(10, 0))
         right_column_frame.columnconfigure(0, weight=1)
         right_column_frame.rowconfigure(0, weight=0)  # OTG section - fixed height
         right_column_frame.rowconfigure(1, weight=1)  # BOT section gets more space
@@ -124,28 +124,34 @@ class ADBDeviceManager:
         self.setup_status_section(main_container)
     
     def setup_url_section(self, parent):
-        """Setup URL section"""
-        url_frame = ttk_bs.Labelframe(parent, text="🌐 URL", padding=5)  # Reduced padding
-        url_frame.grid(row=0, column=0, sticky="ew", pady=(0, 5))  # Reduced padding
+        """Setup URL section with modern styling"""
+        url_frame = ttk_bs.Labelframe(parent, text="🌐 URL Management", 
+                                     style='Info.TLabelframe', padding=(15, 10))
+        url_frame.grid(row=0, column=0, sticky="ew", pady=(0, 8))
         
         # Configure grid columns for better proportions
         url_frame.columnconfigure(0, weight=0)  # Label column (fixed width)
         url_frame.columnconfigure(1, weight=1)  # Entry column (expandable)
         url_frame.columnconfigure(2, weight=0)  # Button column (fixed width)
         
-        # URL label
-        url_label = ttk_bs.Label(url_frame, text="Enter URL:", font=('Arial', 8))  # Smaller font
-        url_label.grid(row=0, column=0, padx=(0, 5), sticky="w")  # Reduced padding
+        # URL label with better styling
+        url_label = ttk_bs.Label(url_frame, text="Website URL:", 
+                                font=('Segoe UI', 9, 'bold'), style='Info.TLabel')
+        url_label.grid(row=0, column=0, padx=(0, 10), sticky="w")
         
-        # URL entry
+        # URL entry with modern styling
         self.url_var = tk.StringVar()
-        self.url_entry = ttk_bs.Entry(url_frame, textvariable=self.url_var, font=('Arial', 8))  # Smaller font
-        self.url_entry.grid(row=0, column=1, padx=(0, 5), sticky="ew")  # Reduced padding
+        self.url_entry = ttk_bs.Entry(url_frame, textvariable=self.url_var, 
+                                     font=('Segoe UI', 9), style='Info.TEntry',
+                                     width=50)
+        self.url_entry.grid(row=0, column=1, padx=(0, 10), sticky="ew")
         self.url_entry.bind('<Return>', lambda event: self.open_link())
         
-        # Open Link button
-        self.open_link_btn = ttk_bs.Button(url_frame, text="🔗 Open url", 
-                                          command=self.open_link, width=11)  # Smaller width
+        # Open Link button with modern styling
+        self.open_link_btn = ttk_bs.Button(url_frame, text="🚀 Open URL", 
+                                          command=self.open_link, 
+                                          style='Info.TButton',
+                                          width=12)
         self.open_link_btn.grid(row=0, column=2, sticky="w")
     
     def open_link(self):
@@ -250,32 +256,41 @@ class ADBDeviceManager:
         threading.Thread(target=open_url_thread, daemon=True).start()
     
     def setup_proxy_section(self, parent):
-        """Setup proxy configuration section"""
-        proxy_frame = ttk_bs.Labelframe(parent, text="🔒 Proxy Configuration", padding=5)  # Reduced padding
-        proxy_frame.grid(row=1, column=0, sticky="ew", pady=(0, 5))  # Reduced padding
+        """Setup proxy configuration section with modern styling"""
+        proxy_frame = ttk_bs.Labelframe(parent, text="🔒 Proxy Configuration", 
+                                       style='Warning.TLabelframe', padding=(15, 10))
+        proxy_frame.grid(row=1, column=0, sticky="ew", pady=(0, 8))
         
         # Configure grid columns for better layout
         proxy_frame.columnconfigure(1, weight=1)  # Proxy input column (expandable)
+        proxy_frame.columnconfigure(2, weight=0)  # Type dropdown (fixed width)
+        proxy_frame.columnconfigure(3, weight=0)  # Button (fixed width)
         
-        # Batch proxy section
-        batch_label = ttk_bs.Label(proxy_frame, text="Batch Proxy:", font=('Arial', 8))  # Smaller font
-        batch_label.grid(row=0, column=0, padx=(0, 5), sticky="w")  # Reduced padding
+        # Batch proxy section with better styling
+        batch_label = ttk_bs.Label(proxy_frame, text="Proxy Server:", 
+                                  font=('Segoe UI', 9, 'bold'), style='Warning.TLabel')
+        batch_label.grid(row=0, column=0, padx=(0, 10), sticky="w")
         
         self.batch_proxy_var = tk.StringVar()
-        self.batch_proxy_entry = ttk_bs.Entry(proxy_frame, textvariable=self.batch_proxy_var, font=('Arial', 8))  # Smaller font
-        self.batch_proxy_entry.grid(row=0, column=1, padx=(0, 5), sticky="ew")  # Reduced padding
+        self.batch_proxy_entry = ttk_bs.Entry(proxy_frame, textvariable=self.batch_proxy_var, 
+                                             font=('Segoe UI', 9), style='Warning.TEntry',
+                                             width=35)
+        self.batch_proxy_entry.grid(row=0, column=1, padx=(0, 10), sticky="ew")
         self.batch_proxy_entry.insert(0, "192.168.5.119:40000")
         
-        # Proxy type dropdown
+        # Proxy type dropdown with modern styling
         self.batch_proxy_type = ttk_bs.Combobox(proxy_frame, values=["HTTP", "SOCKS5"], 
-                                               state="readonly", width=8)  # Smaller width
+                                               state="readonly", width=10,
+                                               font=('Segoe UI', 9), style='Warning.TCombobox')
         self.batch_proxy_type.set("SOCKS5")
-        self.batch_proxy_type.grid(row=0, column=2, padx=(0, 5), sticky="w")  # Reduced padding
+        self.batch_proxy_type.grid(row=0, column=2, padx=(0, 10), sticky="w")
         
-        # Single toggle button for Connect/Disconnect  
-        self.proxy_toggle_btn = ttk_bs.Button(proxy_frame, text="CONNECT", 
-                                             command=self.toggle_proxy_connection, width=10)
-        self.proxy_toggle_btn.grid(row=0, column=3, padx=(0, 3), sticky="w")
+        # Single toggle button for Connect/Disconnect with modern styling
+        self.proxy_toggle_btn = ttk_bs.Button(proxy_frame, text="🔌 CONNECT", 
+                                             command=self.toggle_proxy_connection, 
+                                             style='Warning.TButton',
+                                             width=12)
+        self.proxy_toggle_btn.grid(row=0, column=3, sticky="w")
     
     def toggle_proxy_connection(self):
         """Toggle proxy connection - Connect or Disconnect"""
@@ -422,14 +437,14 @@ class ADBDeviceManager:
         if self.proxy_connected:
             # Connected state - Red button for disconnect
             self.proxy_toggle_btn.config(
-                text="DISCONNECT",
-                style="danger.TButton"
+                text="🔌 DISCONNECT",
+                style="Danger.TButton"
             )
         else:
             # Disconnected state - Green button for connect  
             self.proxy_toggle_btn.config(
-                text="CONNECT",
-                style="success.TButton"
+                text="🔌 CONNECT",
+                style="Success.TButton"
             )
     
     def get_device_ip_from_adb_id(self, adb_device_id):
@@ -831,26 +846,27 @@ class ADBDeviceManager:
             if is_connected:
                 # Connected state - Red button for disconnect
                 button.config(
-                    text="DISCONNECT",
-                    style="danger.TButton"
+                    text="🔌",
+                    style="Danger.TButton"
                 )
             else:
                 # Disconnected state - Green button for connect
                 button.config(
-                    text="CONNECT",
-                    style="success.TButton"
+                    text="🔌",
+                    style="Success.TButton"
                 )
     
     def setup_table_section(self, parent):
-        """Setup device table section with control buttons above"""
-        table_frame = ttk_bs.Labelframe(parent, text="📱 Connected ADB Devices", padding=5)  # Reduced padding
-        table_frame.grid(row=0, column=0, sticky="nsew", pady=(0, 5))  # Reduced padding
+        """Setup device table section with modern styling and control buttons"""
+        table_frame = ttk_bs.Labelframe(parent, text="📱 Device Management", 
+                                       style='Primary.TLabelframe', padding=(15, 10))
+        table_frame.grid(row=0, column=0, sticky="nsew", pady=(0, 8))
         table_frame.columnconfigure(0, weight=1)
         table_frame.rowconfigure(1, weight=1)  # Scrollable table gets weight
         
-        # Control buttons section (directly in table frame, above the table)
-        control_buttons_frame = ttk_bs.Frame(table_frame)
-        control_buttons_frame.grid(row=0, column=0, sticky="ew", pady=(0, 5))  # Reduced padding
+        # Control buttons section with modern styling
+        control_buttons_frame = ttk_bs.Frame(table_frame, style='Card.TFrame')
+        control_buttons_frame.grid(row=0, column=0, sticky="ew", pady=(0, 10))
         
         # Configure grid for 4 columns
         control_buttons_frame.columnconfigure(0, weight=1)
@@ -858,27 +874,33 @@ class ADBDeviceManager:
         control_buttons_frame.columnconfigure(2, weight=1)
         control_buttons_frame.columnconfigure(3, weight=1)
         
-        # Load devices button
-        self.load_btn = ttk_bs.Button(control_buttons_frame, text="LOAD", 
-                                     command=self.load_devices, width=12)  # Smaller width
-        self.load_btn.grid(row=0, column=0, padx=2, pady=2, sticky="ew")  # Reduced padding
+        # Load devices button with modern styling
+        self.load_btn = ttk_bs.Button(control_buttons_frame, text="🔄 Refresh", 
+                                     command=self.load_devices, 
+                                     style='Primary.TButton',
+                                     width=14)
+        self.load_btn.grid(row=0, column=0, padx=(0, 5), pady=5, sticky="ew")
         
-        # Toggle select button
-        self.toggle_btn = ttk_bs.Button(control_buttons_frame, text="SELECT ALL", 
-                                       command=self.toggle_selection, width=12)  # Smaller width
-        self.toggle_btn.grid(row=0, column=1, padx=2, pady=2, sticky="ew")  # Reduced padding
+        # Toggle select button with modern styling
+        self.toggle_btn = ttk_bs.Button(control_buttons_frame, text="☑️ Select All", 
+                                       command=self.toggle_selection, 
+                                       style='Secondary.TButton',
+                                       width=14)
+        self.toggle_btn.grid(row=0, column=1, padx=5, pady=5, sticky="ew")
         
-        # Connect selected button
-        self.connect_selected_btn = ttk_bs.Button(control_buttons_frame, text="CONNECT SELECTED", 
-                                                 command=self.connect_selected_proxy, width=12,
-                                                 style="success.TButton")
-        self.connect_selected_btn.grid(row=0, column=2, padx=2, pady=2, sticky="ew")  # Reduced padding
+        # Connect selected button with modern styling
+        self.connect_selected_btn = ttk_bs.Button(control_buttons_frame, text="🔌 Connect All", 
+                                                 command=self.connect_selected_proxy, 
+                                                 style='Success.TButton',
+                                                 width=14)
+        self.connect_selected_btn.grid(row=0, column=2, padx=5, pady=5, sticky="ew")
         
-        # Disconnect selected button
-        self.disconnect_selected_btn = ttk_bs.Button(control_buttons_frame, text="DISCONNECT SELECTED", 
-                                                    command=self.disconnect_selected_proxy, width=12,
-                                                    style="danger.TButton")
-        self.disconnect_selected_btn.grid(row=0, column=3, padx=2, pady=2, sticky="ew")  # Reduced padding
+        # Disconnect selected button with modern styling
+        self.disconnect_selected_btn = ttk_bs.Button(control_buttons_frame, text="🔌 Disconnect All", 
+                                                    command=self.disconnect_selected_proxy, 
+                                                    style='Danger.TButton',
+                                                    width=14)
+        self.disconnect_selected_btn.grid(row=0, column=3, padx=(5, 0), pady=5, sticky="ew")
         
         # Track selection state
         self.all_selected = False
@@ -887,14 +909,17 @@ class ADBDeviceManager:
         self.setup_scrollable_table(table_frame)
     
     def setup_scrollable_table(self, parent):
-        """Setup scrollable table with canvas"""
-        # Create canvas and scrollbars
-        self.canvas = tk.Canvas(parent, highlightthickness=0, bg='white')
-        v_scrollbar = ttk_bs.Scrollbar(parent, orient="vertical", command=self.canvas.yview)
-        h_scrollbar = ttk_bs.Scrollbar(parent, orient="horizontal", command=self.canvas.xview)
+        """Setup scrollable table with modern canvas styling"""
+        # Create canvas and scrollbars with modern styling
+        self.canvas = tk.Canvas(parent, highlightthickness=0, bg='#ffffff', 
+                               relief='flat', bd=0)
+        v_scrollbar = ttk_bs.Scrollbar(parent, orient="vertical", command=self.canvas.yview,
+                                      style='Modern.Vertical.TScrollbar')
+        h_scrollbar = ttk_bs.Scrollbar(parent, orient="horizontal", command=self.canvas.xview,
+                                      style='Modern.Horizontal.TScrollbar')
         
-        # Scrollable frame
-        self.scrollable_frame = ttk_bs.Frame(self.canvas)
+        # Scrollable frame with modern styling
+        self.scrollable_frame = ttk_bs.Frame(self.canvas, style='Card.TFrame')
         
         # Configure main scrollable frame columns to match table structure
         self.scrollable_frame.columnconfigure(0, weight=1)  # Main table column
@@ -967,59 +992,63 @@ class ADBDeviceManager:
             bg_color = self.root.cget('bg')
             self.canvas.configure(bg=bg_color)
         except:
-            # Fallback to a neutral color
-            self.canvas.configure(bg='#f0f0f0')
+            # Fallback to a modern neutral color
+            self.canvas.configure(bg='#ffffff')
     
     def setup_status_section(self, parent):
-        """Setup status section"""
-        status_frame = ttk_bs.Frame(parent)
-        status_frame.grid(row=3, column=0, sticky="ew", pady=(5, 0))  # Adjusted row and padding
+        """Setup status section with modern styling"""
+        status_frame = ttk_bs.Frame(parent, style='Card.TFrame')
+        status_frame.grid(row=3, column=0, sticky="ew", pady=(10, 0))
         
         # Status label with modern styling
-        self.status_label = ttk_bs.Label(status_frame, text="Ready", 
-                                        font=('Segoe UI', 8))  # Smaller font
-        self.status_label.pack(side=tk.LEFT, padx=(0, 5))  # Reduced padding
+        self.status_label = ttk_bs.Label(status_frame, text="🟢 Ready", 
+                                        font=('Segoe UI', 9, 'bold'), 
+                                        style='Info.TLabel')
+        self.status_label.pack(side=tk.LEFT, padx=(10, 5))
         
-        # Device count label
-        self.device_count_label = ttk_bs.Label(status_frame, text="Devices: 0", 
-                                              font=('Segoe UI', 8))  # Smaller font
-        self.device_count_label.pack(side=tk.RIGHT)
+        # Device count label with modern styling
+        self.device_count_label = ttk_bs.Label(status_frame, text="📱 Devices: 0", 
+                                              font=('Segoe UI', 9, 'bold'),
+                                              style='Secondary.TLabel')
+        self.device_count_label.pack(side=tk.RIGHT, padx=(5, 10))
     
     def create_table_headers(self):
-        """Create table headers"""
+        """Create table headers with modern styling"""
         # Clear existing widgets
         for widget in self.scrollable_frame.winfo_children():
             widget.destroy()
         
-        # Create header frame dengan background
-        header_frame = ttk_bs.Frame(self.scrollable_frame)
+        # Create header frame with modern styling
+        header_frame = ttk_bs.Frame(self.scrollable_frame, style='Primary.TFrame')
         header_frame.grid(row=0, column=0, sticky="ew", padx=0, pady=0)
         
         # Configure column weights - more compact
-        header_frame.columnconfigure(0, weight=0, minsize=30)   # No column - very small
-        header_frame.columnconfigure(1, weight=0, minsize=35)   # Pilih column - very small
-        header_frame.columnconfigure(2, weight=0, minsize=120)  # Serial column - main content
-        header_frame.columnconfigure(3, weight=0, minsize=50)   # Status column - very small
-        header_frame.columnconfigure(4, weight=0, minsize=40)   # Proxy toggle column - smaller
+        header_frame.columnconfigure(0, weight=0, minsize=35)   # No column - very small
+        header_frame.columnconfigure(1, weight=0, minsize=40)   # Pilih column - very small
+        header_frame.columnconfigure(2, weight=0, minsize=140)  # Serial column - main content
+        header_frame.columnconfigure(3, weight=0, minsize=60)   # Status column - very small
+        header_frame.columnconfigure(4, weight=0, minsize=50)   # Proxy toggle column - smaller
         
-        # Create header labels
+        # Create header labels with modern styling
         headers = [
-            ("No", "center", 0),     # Using string literals for anchor
-            ("Pilih", "center", 1),
-            ("Serial", "w", 2),
-            ("Status", "center", 3),
-            ("Proxy", "center", 4)
+            ("#", "center", 0),     # Using string literals for anchor
+            ("☑️", "center", 1),
+            ("📱 Device Serial", "w", 2),
+            ("🟢 Status", "center", 3),
+            ("🔌 Proxy", "center", 4)
         ]
         
         for header_text, anchor, col in headers:
             header_label = ttk_bs.Label(header_frame, text=header_text, 
-                                       font=('Arial', 9, 'bold'),  # Reduced from 11
+                                       font=('Segoe UI', 9, 'bold'),
+                                       style='Primary.TLabel',
                                        anchor="w")
-            header_label.grid(row=0, column=col, padx=2, pady=2, sticky="ew")  # Minimal padding
+            header_label.grid(row=0, column=col, padx=3, pady=5, sticky="ew")
         
-        # Add horizontal separator below header saja
-        h_separator = ttk_bs.Separator(self.scrollable_frame, orient='horizontal')
-        h_separator.grid(row=1, column=0, sticky="ew", padx=0, pady=0)
+        # Add horizontal separator below header with modern styling
+        h_separator = ttk_bs.Separator(self.scrollable_frame, orient='horizontal',
+                                      style='Primary.TSeparator')
+        h_separator.grid(row=1, column=0, sticky="ew", padx=0, pady=2)
         
         # BIND MOUSE WHEEL ke header frame juga
         if hasattr(self, 'bind_to_mousewheel'):
@@ -1149,7 +1178,7 @@ class ADBDeviceManager:
     def load_devices(self):
         """Load ADB devices in a separate thread"""
         self.update_status("Loading devices...", "info")
-        self.load_btn.config(state='disabled', text="🔄 LOADING...")
+        self.load_btn.config(state='disabled', text="🔄 Loading...")
         
         def load_thread():
             devices = self.get_adb_devices()
@@ -1182,7 +1211,7 @@ class ADBDeviceManager:
             # No devices found
             self.show_no_devices_message()
             self.update_status("No devices found", "danger")
-            self.device_count_label.config(text="Devices: 0")
+            self.device_count_label.config(text="📱 Devices: 0")
         else:
             # Display devices
             proxy_available_count = 0
@@ -1194,85 +1223,92 @@ class ADBDeviceManager:
                     proxy_available_count += 1
             
             self.update_status(f"Found {len(devices)} device(s)", "success")
-            self.device_count_label.config(text=f"Devices: {len(devices)}")
+            self.device_count_label.config(text=f"📱 Devices: {len(devices)}")
             self.add_bot_log(f"📱 Loaded {len(devices)} devices, {proxy_available_count} can use proxy")
         
         # Re-enable load button
-        self.load_btn.config(state='normal', text="LOAD DEVICES")
+        self.load_btn.config(state='normal', text="🔄 Refresh")
         
         # PENTING: Update scroll region setelah menambah/menghapus devices
         self.root.after(100, lambda: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
     
     def show_no_devices_message(self):
-        """Show no devices found message"""
-        message_frame = ttk_bs.Frame(self.scrollable_frame)
-        message_frame.grid(row=2, column=0, pady=15, padx=2, sticky="ew")  # Reduced from 20
+        """Show no devices found message with modern styling"""
+        message_frame = ttk_bs.Frame(self.scrollable_frame, style='Card.TFrame')
+        message_frame.grid(row=2, column=0, pady=20, padx=10, sticky="ew")
         
-        ttk_bs.Label(message_frame, text="No ADB devices found", 
-                 font=('Arial', 11, 'bold')).pack(pady=8)  # Reduced from 12, 10
+        ttk_bs.Label(message_frame, text="📱 No ADB devices found", 
+                 font=('Segoe UI', 12, 'bold'),
+                 style='Warning.TLabel').pack(pady=10)
         ttk_bs.Label(message_frame, text="Make sure devices are connected and USB debugging is enabled", 
-                 font=('Arial', 8)).pack(pady=4)  # Reduced from 9, 5
+                 font=('Segoe UI', 9),
+                 style='Info.TLabel').pack(pady=5)
         
-        # Add separator below message
-        h_separator = ttk_bs.Separator(self.scrollable_frame, orient='horizontal')
-        h_separator.grid(row=3, column=0, sticky="ew", padx=2, pady=1)
+        # Add separator below message with modern styling
+        h_separator = ttk_bs.Separator(self.scrollable_frame, orient='horizontal',
+                                      style='Secondary.TSeparator')
+        h_separator.grid(row=3, column=0, sticky="ew", padx=5, pady=5)
     
     def create_device_row(self, row_num, device):
-        """Create a row for a device - clean design like the example"""
+        """Create a row for a device with modern styling"""
         device_id = device['id']
         
-        # Create row frame
-        row_frame = ttk_bs.Frame(self.scrollable_frame)
-        row_frame.grid(row=row_num+1, column=0, sticky="ew", padx=0, pady=0)
+        # Create row frame with modern styling
+        row_frame = ttk_bs.Frame(self.scrollable_frame, style='Card.TFrame')
+        row_frame.grid(row=row_num+1, column=0, sticky="ew", padx=0, pady=1)
         
         # Configure column weights sama dengan header
-        row_frame.columnconfigure(0, weight=0, minsize=30)   # No column - very small
-        row_frame.columnconfigure(1, weight=0, minsize=35)   # Pilih column - very small
-        row_frame.columnconfigure(2, weight=0, minsize=120)  # Serial column - main content
-        row_frame.columnconfigure(3, weight=0, minsize=50)   # Status column - very small
-        row_frame.columnconfigure(4, weight=0, minsize=100)   # Proxy toggle column - visible
+        row_frame.columnconfigure(0, weight=0, minsize=35)   # No column - very small
+        row_frame.columnconfigure(1, weight=0, minsize=40)   # Pilih column - very small
+        row_frame.columnconfigure(2, weight=0, minsize=140)  # Serial column - main content
+        row_frame.columnconfigure(3, weight=0, minsize=60)   # Status column - very small
+        row_frame.columnconfigure(4, weight=0, minsize=50)   # Proxy toggle column - visible
         
-        # Nomor (No) - center aligned
+        # Nomor (No) - center aligned with modern styling
         no_label = ttk_bs.Label(row_frame, text=str(row_num), anchor="center", 
-                               font=('Arial', 8))  # Smaller font
-        no_label.grid(row=0, column=0, padx=2, pady=2, sticky="ew")  # Minimal padding
+                               font=('Segoe UI', 8, 'bold'),
+                               style='Secondary.TLabel')
+        no_label.grid(row=0, column=0, padx=3, pady=3, sticky="ew")
         
-        # Checkbox (Pilih) - center aligned
+        # Checkbox (Pilih) - center aligned with modern styling
         var = tk.BooleanVar()
         self.device_vars[device_id] = var
         var.trace_add('write', lambda *args: self.update_toggle_button_state())
-        check_btn = ttk_bs.Checkbutton(row_frame, variable=var)
-        check_btn.grid(row=0, column=1, padx=2, pady=2, sticky="")  # Minimal padding
+        check_btn = ttk_bs.Checkbutton(row_frame, variable=var, style='Primary.TCheckbutton')
+        check_btn.grid(row=0, column=1, padx=3, pady=3, sticky="")
         
-        # Serial (Device ID) - left aligned
-        id_label = ttk_bs.Label(row_frame, text=device_id, anchor="w", font=('Arial', 8))  # Smaller font
-        id_label.grid(row=0, column=2, padx=3, pady=2, sticky="ew")  # Minimal padding
+        # Serial (Device ID) - left aligned with modern styling
+        id_label = ttk_bs.Label(row_frame, text=device_id, anchor="w", 
+                               font=('Segoe UI', 8),
+                               style='Info.TLabel')
+        id_label.grid(row=0, column=2, padx=5, pady=3, sticky="ew")
         
-        # Status - center aligned
-        status_label = ttk_bs.Label(row_frame, text="Checking...", anchor="center", 
-                                   font=('Arial', 7, 'bold'))  # Smaller font
-        status_label.grid(row=0, column=3, padx=3, pady=3, sticky="ew")  # Reduced padding
+        # Status - center aligned with modern styling
+        status_label = ttk_bs.Label(row_frame, text="🔄 Checking...", anchor="center", 
+                                   font=('Segoe UI', 7, 'bold'),
+                                   style='Warning.TLabel')
+        status_label.grid(row=0, column=3, padx=3, pady=3, sticky="ew")
         
         # Proxy toggle button - center aligned (only for devices with IP)
         device_ip = self.get_device_ip_from_adb_id(device_id)
         if device_ip and device_ip != "192.168.5.119":
             # Device has valid IP, show proxy button
-            proxy_btn = ttk_bs.Button(row_frame, text="CONNECT", 
+            proxy_btn = ttk_bs.Button(row_frame, text="🔌", 
                                      command=lambda: self.toggle_device_proxy(device_id),
-                                     style="success.TButton",
+                                     style="Success.TButton",
                                      width=3)
-            proxy_btn.grid(row=0, column=4, padx=1, pady=1, sticky="ew")
+            proxy_btn.grid(row=0, column=4, padx=2, pady=2, sticky="ew")
             
             # Store proxy button reference and initialize status
             self.device_proxy_buttons[device_id] = proxy_btn
             self.device_proxy_status[device_id] = False
         else:
             # Device has no IP or is excluded, show disabled button
-            proxy_btn = ttk_bs.Button(row_frame, text="N/A", 
+            proxy_btn = ttk_bs.Button(row_frame, text="❌", 
                                      state="disabled",
-                                     style="secondary.TButton",
+                                     style="Secondary.TButton",
                                      width=3)
-            proxy_btn.grid(row=0, column=4, padx=1, pady=1, sticky="ew")
+            proxy_btn.grid(row=0, column=4, padx=2, pady=2, sticky="ew")
             
             # Don't store in proxy buttons dict since it's disabled
         
@@ -1280,9 +1316,10 @@ class ADBDeviceManager:
         name_var = tk.StringVar(value=f"Device_{row_num}")
         self.device_names[device_id] = name_var
         
-        # Add horizontal separator below each row (seperti contoh)
-        h_separator = ttk_bs.Separator(self.scrollable_frame, orient='horizontal')
-        h_separator.grid(row=row_num+2, column=0, sticky="ew", padx=0, pady=0)
+        # Add horizontal separator below each row with modern styling
+        h_separator = ttk_bs.Separator(self.scrollable_frame, orient='horizontal',
+                                      style='Secondary.TSeparator')
+        h_separator.grid(row=row_num+2, column=0, sticky="ew", padx=0, pady=1)
         
         # BIND MOUSE WHEEL ke semua widgets di row ini
         if hasattr(self, 'bind_to_mousewheel'):
@@ -1324,102 +1361,121 @@ class ADBDeviceManager:
         total_devices = len(self.device_vars)
         
         if selected_count == 0:
-            self.toggle_btn.config(text="SELECT ALL")
+            self.toggle_btn.config(text="☑️ Select All")
         elif selected_count == total_devices:
-            self.toggle_btn.config(text="CLEAR ALL")
+            self.toggle_btn.config(text="☑️ Clear All")
         else:
-            self.toggle_btn.config(text=f"SELECT ALL ({selected_count}/{total_devices})")
+            self.toggle_btn.config(text=f"☑️ Select All ({selected_count}/{total_devices})")
     
     def setup_bot_section(self, parent):
-        """Setup BOT section with menu categories"""
-        bot_frame = ttk_bs.Labelframe(parent, text="🤖 BOT", padding=5)  # Reduced padding
-        bot_frame.grid(row=1, column=0, sticky="nsew", padx=(5, 0))  # Reduced padding
+        """Setup BOT section with modern styling and menu categories"""
+        bot_frame = ttk_bs.Labelframe(parent, text="🤖 Bot Operations", 
+                                     style='Success.TLabelframe', padding=(15, 10))
+        bot_frame.grid(row=1, column=0, sticky="nsew", padx=(0, 0))
         bot_frame.columnconfigure(0, weight=1)
         
         # Store reference for description label updates
         self.bot_frame = bot_frame
         
-        # Menu button frame (moved to top)
-        menu_frame = ttk_bs.Frame(bot_frame)
-        menu_frame.grid(row=0, column=0, sticky="ew", pady=(0, 5))  # Reduced padding
+        # Menu button frame with modern styling
+        menu_frame = ttk_bs.Frame(bot_frame, style='Card.TFrame')
+        menu_frame.grid(row=0, column=0, sticky="ew", pady=(0, 10))
         menu_frame.columnconfigure(0, weight=1)
         menu_frame.columnconfigure(1, weight=1)
         menu_frame.columnconfigure(2, weight=1)
         
-        # Menu buttons - compact and at the top - removed bootstyle parameters
+        # Menu buttons with modern styling
         self.ritual_btn = ttk_bs.Button(menu_frame, text="🎭 Ritual", 
-                                       command=self.show_ritual_menu, width=8)  # Smaller width
-        self.ritual_btn.grid(row=0, column=0, padx=1, pady=1, sticky="ew")
+                                       command=self.show_ritual_menu, 
+                                       style='Success.TButton',
+                                       width=12)
+        self.ritual_btn.grid(row=0, column=0, padx=(0, 5), pady=5, sticky="ew")
         
         self.bot_btn = ttk_bs.Button(menu_frame, text="🤖 Bot", 
-                                    command=self.show_bot_menu, width=8)  # Smaller width
-        self.bot_btn.grid(row=0, column=1, padx=1, pady=1, sticky="ew")
+                                    command=self.show_bot_menu, 
+                                    style='Success.TButton',
+                                    width=12)
+        self.bot_btn.grid(row=0, column=1, padx=5, pady=5, sticky="ew")
 
         self.reboot_btn = ttk_bs.Button(menu_frame, text="🔄 Reboot", 
-                                       command=self.show_reboot_menu, width=8)  # Smaller width
-        self.reboot_btn.grid(row=0, column=2, padx=1, pady=1, sticky="ew")
+                                       command=self.show_reboot_menu, 
+                                       style='Success.TButton',
+                                       width=12)
+        self.reboot_btn.grid(row=0, column=2, padx=(5, 0), pady=5, sticky="ew")
         
-        # BOT description with concurrent info (moved down)
-        desc_text = f"Operasi untuk device yang dipilih (Max {self.max_concurrent_workers} devices bersamaan):"
-        desc_label = ttk_bs.Label(bot_frame, text=desc_text, font=('Arial', 7))  # Smaller font
-        desc_label.grid(row=1, column=0, pady=(0, 5), sticky="w")  # Reduced padding
+        # BOT description with modern styling
+        desc_text = f"⚡ Operations for selected devices (Max {self.max_concurrent_workers} concurrent):"
+        desc_label = ttk_bs.Label(bot_frame, text=desc_text, 
+                                 font=('Segoe UI', 8, 'italic'),
+                                 style='Info.TLabel')
+        desc_label.grid(row=1, column=0, pady=(0, 10), sticky="w")
         
-        # Concurrent settings frame (moved down)
-        settings_frame = ttk_bs.Frame(bot_frame)
-        settings_frame.grid(row=2, column=0, sticky="ew", pady=(0, 5))  # Reduced padding
+        # Concurrent settings frame with modern styling
+        settings_frame = ttk_bs.Frame(bot_frame, style='Card.TFrame')
+        settings_frame.grid(row=2, column=0, sticky="ew", pady=(0, 10))
         settings_frame.columnconfigure(1, weight=1)
         
-        # Max workers label and entry
-        workers_label = ttk_bs.Label(settings_frame, text="Max Concurrent:", font=('Arial', 7))  # Smaller font
-        workers_label.grid(row=0, column=0, padx=(0, 3), sticky="w")  # Reduced padding
+        # Max workers label and entry with modern styling
+        workers_label = ttk_bs.Label(settings_frame, text="Max Concurrent:", 
+                                    font=('Segoe UI', 8, 'bold'),
+                                    style='Info.TLabel')
+        workers_label.grid(row=0, column=0, padx=(0, 10), sticky="w")
         
         self.workers_var = tk.StringVar(value=str(self.max_concurrent_workers))
-        workers_entry = ttk_bs.Entry(settings_frame, textvariable=self.workers_var, width=6, font=('Arial', 7))  # Smaller
-        workers_entry.grid(row=0, column=1, padx=(0, 5), sticky="w")  # Reduced padding
+        workers_entry = ttk_bs.Entry(settings_frame, textvariable=self.workers_var, 
+                                    width=8, font=('Segoe UI', 8),
+                                    style='Info.TEntry')
+        workers_entry.grid(row=0, column=1, padx=(0, 10), sticky="w")
         workers_entry.bind('<Return>', self.update_concurrent_workers)
         
-        # Connect button - removed bootstyle parameter
-        connect_btn = ttk_bs.Button(settings_frame, text="🔄Connect", 
-                                   command=self.connect_devices, width=12)  # Smaller width
+        # Connect button with modern styling
+        connect_btn = ttk_bs.Button(settings_frame, text="🔌 Connect", 
+                                   command=self.connect_devices, 
+                                   style='Primary.TButton',
+                                   width=12)
         connect_btn.grid(row=0, column=2, sticky="w")
         
-        # Button container untuk submenu (moved down)
-        self.button_container = ttk_bs.Frame(bot_frame)
-        self.button_container.grid(row=3, column=0, sticky="ew")
+        # Button container untuk submenu with modern styling
+        self.button_container = ttk_bs.Frame(bot_frame, style='Card.TFrame')
+        self.button_container.grid(row=3, column=0, sticky="ew", pady=(0, 10))
         self.button_container.columnconfigure(0, weight=1)
         
-        # BOT status/activity area (moved down)
-        status_frame = ttk_bs.Frame(bot_frame)
-        status_frame.grid(row=4, column=0, sticky="nsew", pady=(8, 0))  # Reduced padding
+        # BOT status/activity area with modern styling
+        status_frame = ttk_bs.Frame(bot_frame, style='Card.TFrame')
+        status_frame.grid(row=4, column=0, sticky="nsew", pady=(10, 0))
         status_frame.columnconfigure(0, weight=1)
         status_frame.rowconfigure(1, weight=1)
         bot_frame.rowconfigure(4, weight=1)
         
-        # Status label
-        status_title = ttk_bs.Label(status_frame, text="BOT Activity:", font=('Arial', 8, 'bold'))  # Smaller font
-        status_title.grid(row=0, column=0, sticky="w", pady=(0, 3))  # Reduced padding
+        # Status label with modern styling
+        status_title = ttk_bs.Label(status_frame, text="📋 Bot Activity Log:", 
+                                   font=('Segoe UI', 9, 'bold'),
+                                   style='Info.TLabel')
+        status_title.grid(row=0, column=0, sticky="w", pady=(0, 5))
         
-        # Activity log area
-        log_frame = ttk_bs.Frame(status_frame)
-        log_frame.grid(row=1, column=0, sticky="nsew")
+        # Activity log area with modern styling
+        log_frame = ttk_bs.Frame(status_frame, style='Card.TFrame')
+        log_frame.grid(row=1, column=0, sticky="nsew", pady=(5, 0))
         log_frame.columnconfigure(0, weight=1)
         log_frame.rowconfigure(0, weight=1)
         
         # Text widget for activity log
-        self.bot_log_text = tk.Text(log_frame, height=5, wrap=tk.WORD,  # Smaller height
-                                   font=('Consolas', 7), bg='#f8f9fa',  # Smaller font
-                                   relief='solid', borderwidth=1)
+        self.bot_log_text = tk.Text(log_frame, height=6, wrap=tk.WORD,
+                                   font=('Segoe UI', 8), bg='#ffffff',
+                                   relief='flat', borderwidth=0,
+                                   selectbackground='#0078d4', selectforeground='white')
         
-        # Scrollbar for log
-        log_scrollbar = ttk_bs.Scrollbar(log_frame, orient="vertical", command=self.bot_log_text.yview)
+        # Scrollbar for log with modern styling
+        log_scrollbar = ttk_bs.Scrollbar(log_frame, orient="vertical", command=self.bot_log_text.yview,
+                                        style='Modern.Vertical.TScrollbar')
         self.bot_log_text.configure(yscrollcommand=log_scrollbar.set)
         
         # Grid the text and scrollbar
-        self.bot_log_text.grid(row=0, column=0, sticky="nsew")
-        log_scrollbar.grid(row=0, column=1, sticky="ns")
+        self.bot_log_text.grid(row=0, column=0, sticky="nsew", padx=(5, 0), pady=5)
+        log_scrollbar.grid(row=0, column=1, sticky="ns", pady=5)
         
-        # Initial message
-        self.bot_log_text.insert(tk.END, f"BOT ready. Max {self.max_concurrent_workers} concurrent devices. Select devices and choose operation.\n")
+        # Initial message with modern styling
+        self.bot_log_text.insert(tk.END, f"🤖 Bot ready. Max {self.max_concurrent_workers} concurrent devices. Select devices and choose operation.\n")
         self.bot_log_text.config(state='disabled')
         
         # Show default menu (Bot)
@@ -1991,8 +2047,21 @@ class ADBDeviceManager:
         return filtered_devices, excluded_count
     
     def update_status(self, message, style="secondary"):
-        """Update status message with bootstrap style"""
-        self.status_label.config(text=message)  # Removed bootstyle parameter
+        """Update status message with modern styling"""
+        # Add appropriate emoji based on style
+        if style == "success":
+            emoji = "✅"
+        elif style == "warning":
+            emoji = "⚠️"
+        elif style == "danger":
+            emoji = "❌"
+        elif style == "info":
+            emoji = "ℹ️"
+        else:
+            emoji = "🟢"
+        
+        # Update status with emoji and modern styling
+        self.status_label.config(text=f"{emoji} {message}")
     
     def connect_devices(self):
         """Execute device disconnect then reconnect using bot.py"""
@@ -2118,27 +2187,34 @@ class ADBDeviceManager:
         threading.Thread(target=qris_operation_thread, daemon=True).start()
     
     def setup_otg_section(self, parent):
-        """Setup OTG section with Connect, Scan, and SCRCPY buttons"""
-        otg_frame = ttk_bs.Labelframe(parent, text="🔌 OTG Network Scanner", padding=5)  # Reduced padding
-        otg_frame.grid(row=0, column=0, sticky="ew", pady=(0, 5))  # Reduced padding
+        """Setup OTG section with modern styling and Connect, Scan, and SCRCPY buttons"""
+        otg_frame = ttk_bs.Labelframe(parent, text="🔌 OTG Network Scanner", 
+                                     style='Info.TLabelframe', padding=(15, 10))
+        otg_frame.grid(row=0, column=0, sticky="ew", pady=(0, 8))
         otg_frame.columnconfigure(0, weight=1)
         otg_frame.columnconfigure(1, weight=1)
         otg_frame.columnconfigure(2, weight=1)  # Add third column
         
-        # CONNECT OTG button - removed bootstyle parameter
-        connect_otg_btn = ttk_bs.Button(otg_frame, text="🔗 CONNECT OTG", 
-                                       command=self.connect_otg, width=10)  # Smaller width
-        connect_otg_btn.grid(row=0, column=0, padx=1, pady=2, sticky="ew")  # Reduced padding
+        # CONNECT OTG button with modern styling
+        connect_otg_btn = ttk_bs.Button(otg_frame, text="🔗 Connect OTG", 
+                                       command=self.connect_otg, 
+                                       style='Info.TButton',
+                                       width=12)
+        connect_otg_btn.grid(row=0, column=0, padx=(0, 5), pady=5, sticky="ew")
         
-        # SCAN OTG button - removed bootstyle parameter
-        scan_otg_btn = ttk_bs.Button(otg_frame, text="🔍 SCAN OTG", 
-                                    command=self.scan_otg, width=10)  # Smaller width
-        scan_otg_btn.grid(row=0, column=1, padx=1, pady=2, sticky="ew")  # Reduced padding
+        # SCAN OTG button with modern styling
+        scan_otg_btn = ttk_bs.Button(otg_frame, text="🔍 Scan OTG", 
+                                    command=self.scan_otg, 
+                                    style='Info.TButton',
+                                    width=12)
+        scan_otg_btn.grid(row=0, column=1, padx=5, pady=5, sticky="ew")
         
-        # SCRCPY button - new button
+        # SCRCPY button with modern styling
         scrcpy_btn = ttk_bs.Button(otg_frame, text="📱 SCRCPY", 
-                                  command=self.run_scrcpy, width=10)  # Smaller width
-        scrcpy_btn.grid(row=0, column=2, padx=1, pady=2, sticky="ew")  # Reduced padding
+                                  command=self.run_scrcpy, 
+                                  style='Info.TButton',
+                                  width=12)
+        scrcpy_btn.grid(row=0, column=2, padx=(5, 0), pady=5, sticky="ew")
     
     def connect_otg(self):
         """Execute Connect OTG operation (function 1 from adb_scanner)"""
@@ -2335,10 +2411,10 @@ def main():
     """Main application entry point"""
     # Create ttkbootstrap window with modern theme
     root = ttk_bs.Window(
-        title="ADB Device Manager",
-        themename="flatly",  # Modern theme
-        size=(950, 600),     # Reduced size
-        minsize=(800, 550),  # Reduced minimum size
+        title="🤖 BOT TOKPED ™ALPROJECT™",
+        themename="superhero",  # Modern dark theme
+        size=(1200, 700),       # Increased size for better layout
+        minsize=(1000, 650),    # Increased minimum size
         resizable=(True, True)
     )
     

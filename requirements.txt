@@ -1,0 +1,25 @@
+# ADB Device Manager Requirements
+# This application uses only Python standard library modules
+# No additional packages need to be installed
+
+# Required packages
+ttkbootstrap>=1.10.1
+pyserial>=3.4
+pyautogui==0.9.54
+pygetwindow==0.0.9
+opencv-python==4.8.1.78
+numpy==1.24.3
+Pillow==10.0.1
+
+# Standard library modules used:
+# - tkinter (GUI framework)
+# - subprocess (for running ADB commands)
+# - threading (for background operations)
+# - time (for timing operations)
+
+# External requirement:
+# - Android Debug Bridge (ADB) must be installed and available in system PATH
+# - Download from: https://developer.android.com/studio/releases/platform-tools 
+
+# Installation:
+# pip install ttkbootstrap pyserial 

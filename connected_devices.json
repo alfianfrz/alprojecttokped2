@@ -1,0 +1,279 @@
+{
+  "last_updated": 1757967206.3294775,
+  "total_devices": 39,
+  "connected_devices": [
+    {
+      "ip": "192.168.5.138",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.138:5555",
+      "device_info": "SM-N935S"
+    },
+    {
+      "ip": "192.168.5.135",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.135:5555",
+      "device_info": "SM-G955U1"
+    },
+    {
+      "ip": "192.168.5.141",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.141:5555",
+      "device_info": "SM-N950U1"
+    },
+    {
+      "ip": "192.168.5.132",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.132:5555",
+      "device_info": "SM-A520F"
+    },
+    {
+      "ip": "192.168.5.134",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.134:5555",
+      "device_info": "SM-G950F"
+    },
+    {
+      "ip": "192.168.5.137",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.137:5555",
+      "device_info": "SM-F936N"
+    },
+    {
+      "ip": "192.168.5.139",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.139:5555",
+      "device_info": "SM-N950U"
+    },
+    {
+      "ip": "192.168.5.142",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.142:5555",
+      "device_info": "SM-N950F"
+    },
+    {
+      "ip": "192.168.5.143",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.143:5555",
+      "device_info": "SM-G950F"
+    },
+    {
+      "ip": "192.168.5.136",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.136:5555",
+      "device_info": "SM-G950F"
+    },
+    {
+      "ip": "192.168.5.148",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.148:5555",
+      "device_info": "CPH1903"
+    },
+    {
+      "ip": "192.168.5.147",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.147:5555",
+      "device_info": "SM-A520F"
+    },
+    {
+      "ip": "192.168.5.140",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.140:5555",
+      "device_info": "ASUS_X00LD"
+    },
+    {
+      "ip": "192.168.5.146",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.146:5555",
+      "device_info": "Mi A2 Lite"
+    },
+    {
+      "ip": "192.168.5.144",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.144:5555",
+      "device_info": "SM-G955F"
+    },
+    {
+      "ip": "192.168.5.182",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.182:5555",
+      "device_info": "Pixel 4a"
+    },
+    {
+      "ip": "192.168.5.149",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.149:5555",
+      "device_info": "Mi 9T Pro"
+    },
+    {
+      "ip": "192.168.5.150",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.150:5555",
+      "device_info": "KB2000"
+    },
+    {
+      "ip": "192.168.5.228",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.228:5555",
+      "device_info": "SM-A730F"
+    },
+    {
+      "ip": "192.168.5.112",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.112:5555",
+      "device_info": "SM-A520F"
+    },
+    {
+      "ip": "192.168.5.145",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.145:5555",
+      "device_info": "SM-A730F"
+    },
+    {
+      "ip": "192.168.5.174",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.174:5555",
+      "device_info": "SM-G955U1"
+    },
+    {
+      "ip": "192.168.5.168",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.168:5555",
+      "device_info": "SM-A520F"
+    },
+    {
+      "ip": "192.168.5.131",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.131:5555",
+      "device_info": "SM-A520F"
+    },
+    {
+      "ip": "192.168.5.100",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.100:5555",
+      "device_info": "SM-A520F"
+    },
+    {
+      "ip": "192.168.5.234",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.234:5555",
+      "device_info": "SM-G930F"
+    },
+    {
+      "ip": "192.168.5.189",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.189:5555",
+      "device_info": "SM-A207F"
+    },
+    {
+      "ip": "192.168.5.152",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.152:5555",
+      "device_info": "SM-G965F"
+    },
+    {
+      "ip": "192.168.5.117",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.117:5555",
+      "device_info": "SM-G955N"
+    },
+    {
+      "ip": "192.168.5.126",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "already connected to 192.168.5.126:5555",
+      "device_info": "SM-A720F"
+    },
+    {
+      "ip": "192.168.5.159",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.159:5555",
+      "device_info": "SM-A217F"
+    },
+    {
+      "ip": "192.168.5.124",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.124:5555",
+      "device_info": "SM-G935W8"
+    },
+    {
+      "ip": "192.168.5.179",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.179:5555",
+      "device_info": "SM-A530F"
+    },
+    {
+      "ip": "192.168.5.123",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "already connected to 192.168.5.123:5555",
+      "device_info": "SM-G930F"
+    },
+    {
+      "ip": "192.168.5.155",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.155:5555",
+      "device_info": "SM-A520F"
+    },
+    {
+      "ip": "192.168.5.223",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.223:5555",
+      "device_info": "SM-G930F"
+    },
+    {
+      "ip": "192.168.5.212",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.212:5555",
+      "device_info": "SM-A730F"
+    },
+    {
+      "ip": "192.168.5.106",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.106:5555",
+      "device_info": "SM-A730F"
+    },
+    {
+      "ip": "192.168.5.192",
+      "ping": true,
+      "adb_connected": true,
+      "adb_response": "connected to 192.168.5.192:5555",
+      "device_info": "SM-G950W"
+    }
+  ]
+}
